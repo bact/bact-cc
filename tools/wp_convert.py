@@ -86,8 +86,10 @@ def main():
     shutil.rmtree(CONTENT, ignore_errors=True)
     os.makedirs(CONTENT)
     refs, by_post_comments = set(), defaultdict(list)
+    with open(os.path.join(ROOT, "tools", "removed_comments.txt"), encoding="utf-8") as f:
+        removed = {int(l.split()[0]) for l in f if l[0].isdigit()}
     for c in comments:
-        if c["status"] == "approved":
+        if c["status"] == "approved" and c["id"] not in removed:
             by_post_comments[c["post"]].append(c)
 
     def write(path, text, mode="w"):
@@ -149,9 +151,6 @@ def main():
               "weight": pg.get("menu_order") or None}
         write(f"{CONTENT}/pages/{d}/index.html", front_matter(fm) + body + "\n")
         idmap[str(pg["id"])] = path
-        cs = by_post_comments.get(pg["id"])
-        if cs:
-            write(f"{CONTENT}/pages/{d}/comments.json", json.dumps(thread(cs), ensure_ascii=False, indent=1))
 
     # taxonomy term pages (keep WP display names/descriptions); skip unused tags
     for c in cats:

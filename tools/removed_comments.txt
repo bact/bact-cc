@@ -1,0 +1,10 @@
+# Comment ids left out of the site (spam/junk). Used by wp_convert.py so a re-export does not restore them.
+1128  # Knight Rider DVD links
+1719  # link farm (pharmacy, hosting)
+2534  # canned praise
+2803  # Chinese link farm
+2947  # video site promotion
+4464  # canned praise, fake website
+4517  # keyboard mashing
+4798  # bare tracking link
+9648  # About page: link-selling pitch
