@@ -10,7 +10,7 @@ tag: ["internet-governance", "internet-governance-forum"]
 textlang: "th"
 wpid: 3213
 ---
-[![](https://thainetizen.org/f/2012/11/igf12-bangkok-remote-banner-low.jpg "igf12-bangkok-remote-banner-low")](https://thainetizen.org/2012/11/igf2012-bangkok-remote/)
+[![](https://thainetizen.org/wp-content/uploads/2012/11/igf12-bangkok-remote-banner-low.jpg "igf12-bangkok-remote-banner-low")](https://thainetizen.org/2012/11/igf2012-bangkok-remote/)
 
 *[Internet Governance Forum 2012](http://www.intgovforum.org/cms/component/content/article/114-preparatory-process/927-igf-2012) — [Bangkok Remote Hub](http://www.intgovforum.org/cms/remote-participation/list-of-remote-hubs-2012)*
 

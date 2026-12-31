@@ -16,7 +16,7 @@ Five-days workshop on ICT for development. 6-10 May 2013. Cha-Am, Thailand. Scho
 
 [Mekong ICT Camp](http://mekongict.org/) is a mix of activism, policy advocacy, and hacking.
 
-[In 2010](http://mekongict.org/f/2013/01/2010-Camp-Report-Final.pdf), we built a low-power radio transmitter from scratch and in the same week we learned about political discourses in telecom spectrum allocation.
+[In 2010](http://mekongict.org/wp-content/uploads/2013/01/2010-Camp-Report-Final.pdf), we built a low-power radio transmitter from scratch and in the same week we learned about political discourses in telecom spectrum allocation.
 
 This year theme is about DATA. Big data. Open data. Linked data.
 

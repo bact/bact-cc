@@ -10,7 +10,7 @@ textlang: "th"
 wpid: 1846
 ---
 แผนที่แนวโน้มเว็บ พ.ศ. 2550 โดย [Information Architects Japan](http://www.informationarchitects.jp/)  
-[![Web Trend Map 2007](https://www.informationarchitects.jp/f/2006/12/trendsmall.jpg)](http://www.informationarchitects.jp/webtrends2007 "Web Trend Map 2007")
+[![Web Trend Map 2007](https://www.informationarchitects.jp/wp-content/uploads/2006/12/trendsmall.jpg)](http://www.informationarchitects.jp/webtrends2007 "Web Trend Map 2007")
 
 น่าสนใจดี ปีนี้จะมีอะไรสนุก ๆ มาให้เล่นให้ทำกันอีก 🙂
 

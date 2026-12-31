@@ -55,7 +55,7 @@ def clean_html(h):
     h = re.sub(r'(<iframe[^>]+src=")http://((?:www\.)?(?:youtube|youtube-nocookie|vimeo|player\.vimeo)\.com)', r"\1https://\2", h)
     h = re.sub(r'(<img[^>]+src=")http://(upload\.wikimedia\.org)', r"\1https://\2", h)
     h = re.sub(r"<img(?![^>]*\sloading=)", '<img loading="lazy"', h)
-    h = h.replace("/wp-content/uploads/", "/f/")
+    h = re.sub(r"(?<![\w.~%/-])/wp-content/uploads/", "/f/", h)   # own uploads only, not other sites'
     # categories deleted from WordPress long ago (already HTTP 500 on the live site): keep text, drop link
     h = re.sub(r'<a href="/on/(?:bangkokmetro|whatwewant)/">(.*?)</a>', r"\1", h)
     return h
