@@ -1,0 +1,8 @@
+{{/* Monthly archive, kept so old WordPress /YYYY/MM/ addresses show the same posts. */}}
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ $posts := slice }}
+{{ range where site.RegularPages "Type" "post" }}{{ if eq (.Date.Format "2006-01") $.Params.month }}{{ $posts = $posts | append . }}{{ end }}{{ end }}
+{{ range (.Paginate $posts).Pages }}{{ partial "summary.html" . }}{{ end }}
+{{ partial "pagination.html" . }}
+{{ end }}

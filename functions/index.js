@@ -10,5 +10,11 @@ export async function onRequest({ request, next }) {
   if (path) {
     return Response.redirect(url.origin + encodeURI(path), 301);
   }
+  // other old WordPress query addresses: search, feeds, monthly archives
+  const q = url.searchParams.get("s");
+  if (q) return Response.redirect(url.origin + "/search/?q=" + encodeURIComponent(q), 301);
+  if (url.searchParams.has("feed")) return Response.redirect(url.origin + "/index.xml", 301);
+  const m = /^(\d{4})(\d{2})$/.exec(url.searchParams.get("m") || "");
+  if (m) return Response.redirect(`${url.origin}/${m[1]}/${m[2]}/`, 301);
   return next();
 }

@@ -1,0 +1,36 @@
+{{/* Builds the monthly archive pages (/YYYY/MM/) from the post dates, so nothing needs adding by hand. */}}
+{{ $months := dict }}
+{{ $today := now.Format "2006-01-02" }}
+{{ range $year := os.ReadDir "content" }}
+  {{ if and $year.IsDir (findRE `^\d{4}$` $year.Name) }}
+    {{ range $entry := os.ReadDir (print "content/" $year.Name) }}
+      {{ $files := slice }}
+      {{ if $entry.IsDir }}
+        {{ range slice "index.md" "index.html" }}
+          {{ $f := printf "content/%s/%s/%s" $year.Name $entry.Name . }}
+          {{ if os.FileExists $f }}{{ $files = $files | append $f }}{{ end }}
+        {{ end }}
+      {{ else if and (ne $entry.Name "_index.md") (findRE `\.(md|html)$` $entry.Name) }}
+        {{ $files = $files | append (printf "content/%s/%s" $year.Name $entry.Name) }}
+      {{ end }}
+      {{ range $files }}
+        {{ $text := os.ReadFile . }}
+        {{ $date := findRESubmatch `(?m)^date\s*[:=]\s*["']?((\d{4}-\d{2})-\d{2})` $text 1 }}
+        {{ if and $date (not (findRE `(?m)^draft\s*[:=]\s*true` $text 1)) }}
+          {{ $d := index $date 0 }}
+          {{ if le (index $d 1) $today }}{{ $months = merge $months (dict (index $d 2) true) }}{{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ range $month, $_ := $months }}
+  {{ $t := time.AsTime (print $month "-01") }}
+  {{ $.AddPage (dict
+    "path" (replace $month "-" "/m-")
+    "kind" "section"
+    "type" "month"
+    "title" ($t.Format "January 2006")
+    "url" (print "/" (replace $month "-" "/") "/")
+    "params" (dict "month" $month)) }}
+{{ end }}

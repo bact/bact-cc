@@ -17,7 +17,6 @@ MIGRATION: FILES NOT TRANSFERRED / OVERSIZED   (bact.cc WordPress -> Hugo)
    - Monthly archive pages (/YYYY/MM/): redirect to the yearly page /YYYY/.
    - Author page /author/bact/: redirects to /about/.
    - 41 tags that had zero posts (empty pages): not created.
-   - Resized image variants (e.g. -300x200.jpg): markup now points at originals.
 
 3. NOT AVAILABLE FROM THE PUBLIC API (you must back these up privately, NOT on GitHub)
    - Draft, private, scheduled and trashed posts; post revisions

@@ -28,7 +28,7 @@ Static version of <https://bact.cc>, migrated from WordPress.
 | `/about/`, `/courses/`, `/media/`, `/pub/` | same |
 | `/on/<category>/`, `/tag/<tag>/`, `/page/N/` | same |
 | `/2023/` yearly archive | same |
-| `/2023/08/` monthly archive | 301 → `/2023/` |
+| `/2023/08/` monthly archive | same (generated from post dates by `content/_content.gotmpl`) |
 | `/f/2022/10/file.pdf` uploads | same |
 | `/feed/`, `/on/x/feed/`, `/tag/x/feed/`, `/comments/feed/` | 301 → Hugo RSS |
 | `/sitemap.xml` / `/wp-sitemap.xml` | Hugo sitemap |
@@ -51,15 +51,14 @@ Write a new post: create `content/2026/my-slug/index.md`:
 ---
 title: "My title"
 date: 2026-01-31T10:00:00+07:00
-type: post
 url: /2026/my-slug/
 categories: [misc]
 tag: [hugo]
 ---
 Markdown here.
 ```
-(Note the tag key is `tag`, and `type: post` is required. Optional `textlang: th` marks Thai text for screen readers.)
-If you start a year that has no `content/<year>/_index.md`, copy one from another year (it makes `/<year>/` exist).
+(Note the tag key is `tag`. Optional `textlang: th` marks Thai text for screen readers.)
+All archive pages (home, category, tag, year, month) update themselves at build time, including for a new year or month.
 
 ## Deploying (Cloudflare Pages, free plan)
 

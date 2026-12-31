@@ -1,3 +1,9 @@
 {{ define "main" }}
 <article lang="{{ .Params.textlang }}" data-pagefind-body><h1>{{ .Title }}</h1><div class="content">{{ .Content }}</div></article>
+{{ with .Resources.Get "comments.json" }}
+<section class="comment-section" id="comments">
+  <h2>Comments <small>(archived; comments are now closed)</small></h2>
+  {{ partial "comments.html" (dict "nodes" (.Content | transform.Unmarshal)) }}
+</section>
+{{ end }}
 {{ end }}

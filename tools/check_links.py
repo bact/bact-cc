@@ -47,6 +47,16 @@ def main():
         print(f"[parity] old URLs checked: {len(old)}, missing: {len(missing)}")
         for u in missing[:30]: print("   MISSING", u)
         bad += len(missing)
+    # an archive that loads but lists no posts is as good as a dead link
+    empty = []
+    for d, _, fs in os.walk(PUB):
+        rel = os.path.relpath(d, PUB).replace(os.sep, "/")
+        if "index.html" in fs and re.fullmatch(r"(on|tag)/[^/]+|\d{4}(/\d{2})?", rel):
+            if "<article" not in open(os.path.join(d, "index.html"), encoding="utf-8").read():
+                empty.append(rel)
+    print(f"[archives] category/tag/date pages with no posts: {len(empty)}")
+    for e in empty[:20]: print("   EMPTY", e)
+    bad += len(empty)
     pat = re.compile(r"""(?:href|src)=["']?(/[^"'\s>#]*)""")
     seen, dead = set(), {}
     pages = 0

@@ -149,6 +149,9 @@ def main():
               "weight": pg.get("menu_order") or None}
         write(f"{CONTENT}/pages/{d}/index.html", front_matter(fm) + body + "\n")
         idmap[str(pg["id"])] = path
+        cs = by_post_comments.get(pg["id"])
+        if cs:
+            write(f"{CONTENT}/pages/{d}/comments.json", json.dumps(thread(cs), ensure_ascii=False, indent=1))
 
     # taxonomy term pages (keep WP display names/descriptions); skip unused tags
     for c in cats:
@@ -164,7 +167,7 @@ def main():
     for m in media:
         refs.add(urlpath(m["source_url"]))
         for s in (m["media_details"].get("sizes") or {}).values():
-            pass  # resized variants are not needed: markup now references the original
+            refs.add(urlpath(s["source_url"]))   # other sites and old bookmarks may link the resized files
     refs = {r for r in refs if r.startswith("/f/")}
     os.makedirs(os.path.join(ROOT, "_export"), exist_ok=True)
     write(os.path.join(EXP, "media-refs.txt"), "\n".join(sorted(refs)) + "\n")

@@ -14,6 +14,18 @@ disableKinds = []
   author = "bact'"
   icon = "/f/2017/03/cropped-pedestrian-600.png"
 
+# Anything under content/<year>/ is a post, and the year folder is its archive page.
+[[cascade]]
+  type = "archive"
+  [cascade.target]
+    path = "/{19,20}[0-9][0-9]"
+    kind = "section"
+[[cascade]]
+  type = "post"
+  [cascade.target]
+    path = "/{19,20}[0-9][0-9]/**"
+    kind = "page"
+
 [taxonomies]
   category = "categories"   # WordPress categories lived under /on/
   tag = "tag"               # ... and tags under /tag/
