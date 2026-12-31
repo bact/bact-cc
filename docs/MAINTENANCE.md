@@ -1,0 +1,131 @@
+# bact.cc — maintenance notes
+
+How the site is laid out, how it was migrated from WordPress (2,731 posts, 4 pages, 3,521 archived comments,
+14 categories, 1,414 tags), and how it is deployed. To add or edit posts, see the [README](../README.md).
+
+## Layout
+
+| Path | What |
+|---|---|
+| `hugo.toml` | Site config (permalinks, taxonomies, menu) |
+| `content/<year>/<slug>/index.md` | Posts, converted to Markdown (and verified, see below). `comments.json` beside it holds archived comments. 49 posts that could not be converted safely stay `index.html` |
+| `content/pages/*` | About, Courses, Media, Publications |
+| `content/categories`, `content/tag` | Term titles/descriptions |
+| `layouts/`, `assets/css/` | Own minimal theme (no third‑party theme/submodule) |
+| `static/f/` | Uploaded files — same `/f/YYYY/MM/…` URLs as WordPress |
+| `static/_redirects`, `static/_headers`, `static/robots.txt` | Cloudflare Pages config |
+| `functions/index.js` | Optional: `/?p=123` old short‑link redirect |
+| `package.json` | Pins Pagefind (search). `npm run build` = Hugo + search index |
+| `tools/` | Migration + verification scripts |
+| `MARKDOWN_CONVERSION_REPORT.txt` (in the repo root) | Which posts are pure Markdown / contain raw HTML / stayed HTML, and why |
+| `NOT_TRANSFERRED.txt` | Oversized and non-migrated items |
+
+## URL preservation
+
+| Old WordPress URL | Now |
+|---|---|
+| `/2023/some-slug/` (and Thai slugs) | same (`url:` is set explicitly in each post) |
+| `/about/`, `/courses/`, `/media/`, `/pub/` | same |
+| `/on/<category>/`, `/tag/<tag>/`, `/page/N/` | same |
+| `/2023/` yearly archive | same |
+| `/2023/08/` monthly archive | same (generated from post dates by `content/_content.gotmpl`) |
+| `/f/2022/10/file.pdf` uploads | same |
+| `/feed/`, `/on/x/feed/`, `/tag/x/feed/`, `/comments/feed/` | 301 → Hugo RSS |
+| `/sitemap.xml` / `/wp-sitemap.xml` | Hugo sitemap |
+| `/?p=ID` short links (wp.me) | Pages Function (`functions/index.js`) |
+| Jetpack image CDN (`i0.wp.com/bact.cc/f/…`) | rewritten to local `/f/…` |
+
+Run `python3 tools/check_links.py` after `hugo` — it verifies every old URL exists and every internal link/image resolves.
+
+## Local use
+
+```sh
+hugo server            # http://localhost:1313  (Hugo extended ≥ 0.173, Node version in `.nvmrc`; search index is not available here)
+npm ci && npm run build   # production build into ./public incl. Pagefind search index
+python3 tools/check_links.py
+```
+
+## Deploying (Cloudflare Pages, free plan)
+
+The Pages project `bact-cc` is connected to this repo. Every push to `main` builds and publishes <https://bact.cc>;
+other branches get preview addresses. If a build fails, the live site stays on the previous version.
+
+| Setting | Value |
+|---|---|
+| Build command | `npm ci && npm run build` |
+| Build output directory | `public` |
+| Environment variable | `HUGO_VERSION = 0.173.2` (keep in step with `.github/workflows/build.yml`) |
+| Custom domain | `bact.cc`; `www.bact.cc` redirects to it |
+
+To set it up again, create a **Pages** project (not a Worker): **Workers & Pages → Create application**, then the Pages
+link at the bottom of that screen. DNS for `bact.cc` is at Cloudflare; the domain is registered at GoDaddy.
+
+No API tokens, passwords or keys are needed in the repo or in GitHub. Cloudflare reads the repo via its GitHub App.
+
+### Limits (free plan)
+
+20,000 files per site (about 13,700 used at launch, mostly posts, search index and tag pages), 25 MiB per file,
+500 builds a month. If the file limit gets close, remove rarely used tags and add redirects for their old addresses.
+In `static/_redirects`, exact rules must stay above pattern rules: only 100 pattern rules are honoured.
+
+## Not carried over (by design)
+
+* **Commenting** — static sites can't accept comments. Existing comments are archived read‑only (spam listed in `tools/removed_comments.txt` is left out); commenter emails were never exported and any email address typed into a comment body is masked. To re‑enable comments later, add e.g. Giscus (GitHub Discussions) in `layouts/post/single.html`.
+* **Jetpack Stats** — replace with Cloudflare Web Analytics (free, cookie‑less; toggle in the Pages dashboard).
+* **WordPress admin, plugins, xmlrpc, wp-json** — gone.
+* Third‑party embeds (YouTube etc.) are untouched; some very old ones (Amazon widgets, Digg) were already dead upstream.
+
+## Search
+
+`/search/` uses [Pagefind](https://pagefind.app) (free, runs entirely in the browser, no server). The index is built after Hugo
+(`npm run build`) into `public/pagefind/`. It is forced to a single language (`--force-language th`) so Thai and English are
+searched together and Thai words are segmented. Tip: Thai queries work best with spaces between words
+(Pagefind segments the pages, not what the visitor types).
+
+## Markdown conversion
+
+`tools/wp_to_markdown.py` converted the WordPress HTML bodies with pandoc and **verified each page by rendering it with Hugo and
+comparing it to the original** (all text, link targets, images, embeds, emphasis, lists/tables/headings). Pages that did not match
+were reverted to HTML. Results and reasons: `MARKDOWN_CONVERSION_REPORT.txt`.
+Markdown typographer and auto-linking are disabled in `hugo.toml` so Markdown renders exactly what is written.
+The original HTML versions are in the git history (commit before the Markdown conversion).
+
+## Markdown linting
+
+[markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2) (pinned in `package.json`, config in `.markdownlint-cli2.jsonc`) checks all
+`content/**/*.md` and runs in CI.
+
+```sh
+npm run lint:md        # check
+npm run lint:md:fix    # auto-fix, then re-render and keep only fixes that leave every page's output unchanged
+```
+`lint:md:fix` needs a clean `content/` in git. Rules that would change what readers see (heading levels, list numbering, `$` prompts
+in code) are off; three rules are off because the "problem" is in the original posts (see comments in the config).
+
+## Re‑running the migration
+
+```sh
+python3 tools/wp_export.py https://bact.cc   # public REST API only, no credentials → _export/
+python3 tools/wp_convert.py                  # → content/ (overwrites it!)
+python3 tools/fetch_media.py                 # → static/f/ (resumable)
+python3 tools/wp_to_markdown.py              # HTML → Markdown + verification (needs pandoc + hugo on PATH)
+```
+`_export/` is git‑ignored. Do not re‑run `wp_convert.py` after hand‑editing content — it regenerates `content/`.
+
+## Security notes
+
+* Everything in this repo was already public on bact.cc. The exporter requests only public endpoints and a field allow‑list (no emails, no Jetpack/plugin metadata).
+* `.gitignore` blocks `.env*`, `wp-config.php`, SQL dumps, WXR exports, `.wrangler/`, keys.
+* If you ever need Cloudflare/GitHub tokens (e.g. wrangler CLI), keep them in your shell/CI secret store, never in files here.
+
+## Files too big for Cloudflare Pages (25 MiB per-file limit)
+
+These are not in git. They are assets of the [`media-files` release](https://github.com/bact/bact-cc/releases/tag/media-files),
+and `static/_redirects` sends their old addresses there (visitors download them from GitHub):
+
+- `/f/2020/04/20171215-good-man-concluding-present.pdf`
+- `/f/2022/10/202012-ai-gov-framework-dga.pdf`
+- `/f/2020/10/fcem-media-governance-report-bangkok-new-media-agenda.zip`
+
+For another large file: upload it to that release, add a 301 line to `static/_redirects`, and add it to `.gitignore`
+if `tools/fetch_media.py` downloads it.
