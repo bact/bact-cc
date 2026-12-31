@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ .Params.textlang | default site.LanguageCode }}">
+<html lang="{{ .Params.textlang | default site.Language.Locale }}">
 <head>{{ partial "head.html" . }}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

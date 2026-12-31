@@ -1,6 +1,6 @@
 baseURL = "https://bact.cc/"
 title = "bact' is a name"
-languageCode = "en"
+locale = "en"
 timeZone = "Asia/Bangkok"
 enableRobotsTXT = false          # robots.txt is a static file
 disableKinds = []
@@ -39,6 +39,9 @@ disableKinds = []
 [markup.goldmark.renderer]
   unsafe = true              # allow raw HTML inside Markdown posts
 # Keep Markdown rendering faithful to what was written: no smart quotes/dashes, no auto-linking of bare URLs.
+# Keep link targets exactly as written (no rewriting by Hugo's embedded link hook).
+[markup.goldmark.renderHooks.link]
+  useEmbedded = "never"
 [markup.goldmark.extensions.typographer]
   disable = true
 [markup.goldmark.extensions]
@@ -64,3 +67,8 @@ disableKinds = []
   name = "Search"
   url = "/search/"
   weight = 5
+
+# Hugo blocks HTML content files by default. Some migrated posts are still HTML (see
+# MARKDOWN_CONVERSION_REPORT.txt); they are our own already-published WordPress posts.
+[security]
+  allowContent = ['^text/html$', '^text/markdown$']

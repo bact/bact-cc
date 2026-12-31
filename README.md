@@ -40,7 +40,7 @@ Run `python3 tools/check_links.py` after `hugo` — it verifies every old URL ex
 ## Local use
 
 ```sh
-hugo server            # http://localhost:1313  (Hugo extended ≥ 0.152; search index is not available here)
+hugo server            # http://localhost:1313  (Hugo extended ≥ 0.173, Node version in `.nvmrc`; search index is not available here)
 npm ci && npm run build   # production build into ./public incl. Pagefind search index
 python3 tools/check_links.py
 ```
@@ -66,7 +66,7 @@ If you start a year that has no `content/<year>/_index.md`, copy one from anothe
 1. Push this repo to GitHub.
 2. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git** → pick the repo.
 3. Build settings: framework preset **Hugo**, build command `npm ci && npm run build` (Hugo + Pagefind search index), output dir `public`,
-   environment variable `HUGO_VERSION = 0.152.2` (plain text, not a secret).
+   environment variable `HUGO_VERSION = 0.173.2` (plain text, not a secret).
 4. Deploy, check the `*.pages.dev` preview, then **Custom domains → bact.cc** (see cutover below).
 
 No API tokens, passwords or keys are needed in the repo or in GitHub. Cloudflare reads the repo via its GitHub App.

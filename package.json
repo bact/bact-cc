@@ -8,7 +8,7 @@
     "lint:md:fix": "python3 tools/lint_markdown.py"
   },
   "devDependencies": {
-    "markdownlint-cli2": "0.24.0",
+    "markdownlint-cli2": "0.25.0",
     "pagefind": "1.6.0"
   }
 }
