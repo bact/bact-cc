@@ -55,7 +55,7 @@ def clean_html(h):
     h = re.sub(r'(<iframe[^>]+src=")http://((?:www\.)?(?:youtube|youtube-nocookie|vimeo|player\.vimeo)\.com)', r"\1https://\2", h)
     h = re.sub(r'(<img[^>]+src=")http://(upload\.wikimedia\.org)', r"\1https://\2", h)
     h = re.sub(r"<img(?![^>]*\sloading=)", '<img loading="lazy"', h)
-    h = h.replace("/wp-content/uploads/", "/f/")
+    h = re.sub(r"(?<![\w.~%/-])/wp-content/uploads/", "/f/", h)   # own uploads only, not other sites'
     # categories deleted from WordPress long ago (already HTTP 500 on the live site): keep text, drop link
     h = re.sub(r'<a href="/on/(?:bangkokmetro|whatwewant)/">(.*?)</a>', r"\1", h)
     return h
@@ -180,7 +180,7 @@ def urlpath(u):
     return U.unquote(U.urlparse(u).path)
 
 def thread(cs):
-    nodes = {c["id"]: {"id": c["id"], "author": c["author_name"] or "Anonymous",
+    nodes = {c["id"]: {"id": c["id"], "author": mask_email(c["author_name"] or "Anonymous"),
                        "url": c["author_url"] or "", "date": c["date"] + TZ,
                        "html": mask_email(clean_html(c["content"]["rendered"])), "replies": []} for c in cs}
     roots = []

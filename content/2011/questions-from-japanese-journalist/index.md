@@ -35,7 +35,7 @@ wpid: 2639
 
 เนื้อหาเป็นการตอบคำถามเรื่องคำร้องต่อสำนักงานอัยการ[ศาลอาญาระหว่างประเทศ](https://secure.wikimedia.org/wikipedia/th/wiki/%E0%B8%A8%E0%B8%B2%E0%B8%A5%E0%B8%AD%E0%B8%B2%E0%B8%8D%E0%B8%B2%E0%B8%A3%E0%B8%B0%E0%B8%AB%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8) หรือ ICC ซึ่งสำนักงานกฎหมายอัมสเตอร์ดัมแอนด์พีรอฟฟ์ ยื่นในนามของ แนวร่วมประชาธิปไตยต่อต้านเผด็จการแห่งชาติ
 
-[เอกสารคำร้องฉบับเต็ม ภาษาอังกฤษ](http://www.scribd.com/doc/47833346/ "Red Shirts Application to the International Criminal Court to Investigate Crimes against Humanity in Thailand") ยาว 294 หน้า (มี[ฉบับแปลไทย](http://www.scribd.com/doc/47847337/ "คำร้องเพื่อขอให้มีการสอบสวน สถานการณ์เกี่ยวกับการกระทำอันเป็นอาชญากรรมต่อมนุษยชาติ ในราชอาณาจักรไทย")ด้วย), ถ้าไม่มีเวลา ก็มีแบบสรุป [“Executive Summary”](http://www.thaiaccountability.org/f/2010/12/Executive-Summary-Final.pdf) 7 หน้า
+[เอกสารคำร้องฉบับเต็ม ภาษาอังกฤษ](http://www.scribd.com/doc/47833346/ "Red Shirts Application to the International Criminal Court to Investigate Crimes against Humanity in Thailand") ยาว 294 หน้า (มี[ฉบับแปลไทย](http://www.scribd.com/doc/47847337/ "คำร้องเพื่อขอให้มีการสอบสวน สถานการณ์เกี่ยวกับการกระทำอันเป็นอาชญากรรมต่อมนุษยชาติ ในราชอาณาจักรไทย")ด้วย), ถ้าไม่มีเวลา ก็มีแบบสรุป [“Executive Summary”](http://www.thaiaccountability.org/wp-content/uploads/2010/12/Executive-Summary-Final.pdf) 7 หน้า
 
 ปิยบุตร แสงกนกกุล อาจารย์นิติศาสตร์ ธรรมศาสตร์ [สรุปประเด็นสำคัญเอาไว้ 3 ส่วน พร้อมข้อสังเกตส่วนตัวแนบท้าย](http://prachatai.com/journal/2011/01/32880)
 

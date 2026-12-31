@@ -30,7 +30,7 @@ Links for Asia Pacific Regional Internet Governance Forum 2017 – [WS80 Algorit
 - Algorithmic Transparency: End Secret Profiling <https://epic.org/algorithmic-transparency/>
 - Sensory Citizenship <http://asiadialogue.org/the-new-urban-publication-has-been-released-251114/>
 - Towards Editorial Transparency in Computational Journalism <https://journalism.stanford.edu/cj2016/files/Towards%20Editorial%20Transparency%20in%20Computational%20Journalism.pdf>
-- Algorithmic Transparency in the News Media <http://www.nickdiakopoulos.com/f/2016/07/Algorithmic-Transparency-in-the-News-Media-Final.pdf>
+- Algorithmic Transparency in the News Media <http://www.nickdiakopoulos.com/wp-content/uploads/2016/07/Algorithmic-Transparency-in-the-News-Media-Final.pdf>
 - The FTC is worried about algorithmic transparency, and you should be too <https://www.pcworld.idg.com.au/article/572306/ftc-worried-about-algorithmic-transparency-should-too/>
 
 [![Question Everything](/f/2017/07/question-everything-1024x768.jpg)](/f/2017/07/question-everything.jpg)
