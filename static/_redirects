@@ -1,6 +1,11 @@
 # Cloudflare Pages redirects (first match wins). Keeps legacy WordPress URLs alive.
 # Placeholder rules below are deliberately narrow: a generic /:a/:b/ would also match real posts.
 
+# Files over the Pages 25 MiB limit, hosted as assets of the 'media-files' GitHub release
+/f/2020/04/20171215-good-man-concluding-present.pdf  https://github.com/bact/bact-cc/releases/download/media-files/20171215-good-man-concluding-present.pdf  301
+/f/2022/10/202012-ai-gov-framework-dga.pdf  https://github.com/bact/bact-cc/releases/download/media-files/202012-ai-gov-framework-dga.pdf  301
+/f/2020/10/fcem-media-governance-report-bangkok-new-media-agenda.zip  https://github.com/bact/bact-cc/releases/download/media-files/fcem-media-governance-report-bangkok-new-media-agenda.zip  301
+
 # Feeds
 /feed/                 /index.xml   301
 /feed                  /index.xml   301

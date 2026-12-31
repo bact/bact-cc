@@ -1,33 +1,13 @@
 MIGRATION: FILES NOT TRANSFERRED / OVERSIZED   (bact.cc WordPress -> Hugo)
 ========================================================================
 
-1. OVERSIZED FILES (over Cloudflare Pages' 25 MiB per-file limit) - NOT in the repo
-   One oversized file makes the whole Pages deploy fail, so these were left out.
-   Links to them are DEAD on the new site until you host them elsewhere.
+1. OVERSIZED FILES (over Cloudflare Pages' 25 MiB per-file limit) - hosted on GitHub, not in git
+   Release: https://github.com/bact/bact-cc/releases/tag/media-files
+   static/_redirects sends each old address to the release file (301).
 
-   File      : 20171215-good-man-concluding-present.pdf
-   Size      : 33.2 MiB
-   Old URL   : https://bact.cc/f/2020/04/20171215-good-man-concluding-present.pdf   (still live on WordPress until you cancel hosting)
-   Repo path : static/f/2020/04/20171215-good-man-concluding-present.pdf   (git-ignored on purpose)
-   Linked from: /2020/good-man/
-
-   File      : fcem-media-governance-report-bangkok-new-media-agenda.zip
-   Size      : 29.2 MiB
-   Old URL   : https://bact.cc/f/2020/10/fcem-media-governance-report-bangkok-new-media-agenda.zip   (still live on WordPress until you cancel hosting)
-   Repo path : static/f/2020/10/fcem-media-governance-report-bangkok-new-media-agenda.zip   (git-ignored on purpose)
-   Linked from: /2020/convergence-media-governance/
-
-   File      : 202012-ai-gov-framework-dga.pdf
-   Size      : 29.3 MiB
-   Old URL   : https://bact.cc/f/2022/10/202012-ai-gov-framework-dga.pdf   (still live on WordPress until you cancel hosting)
-   Repo path : static/f/2022/10/202012-ai-gov-framework-dga.pdf   (git-ignored on purpose)
-   Linked from: /2022/thailand-ai-regulations/
-
-   What to do: (a) upload to Cloudflare R2 / other storage and add a 301 line in
-   static/_redirects, e.g.  /f/2022/10/202012-ai-gov-framework-dga.pdf  https://files.example/...  301
-   or (b) compress below 25 MiB and put it back at the repo path above.
-   Local copies (temporary, this session only): /tmp/claude-0/large/
-   Re-download any time:  curl -O https://bact.cc<Old URL path>  (before WordPress is shut down!)
+   /f/2020/04/20171215-good-man-concluding-present.pdf
+   /f/2022/10/202012-ai-gov-framework-dga.pdf
+   /f/2020/10/fcem-media-governance-report-bangkok-new-media-agenda.zip
 
 2. NOT TRANSFERRED BY DESIGN (no file; feature or data differs)
    - Comments form / new comments: static site cannot accept them (3,530 old ones archived read-only).

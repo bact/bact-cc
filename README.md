@@ -132,13 +132,12 @@ python3 tools/wp_to_markdown.py              # HTML → Markdown + verification 
 
 ## Files too big for Cloudflare Pages (25 MiB per-file limit)
 
-These were NOT committed (a single oversized file makes the whole Pages deploy fail). Links to them
-currently 404 until you host them elsewhere (e.g. a Cloudflare R2 bucket on a subdomain, free tier)
-and add a 301 for each in `static/_redirects`:
+These are not in git. They are assets of the [`media-files` release](https://github.com/bact/bact-cc/releases/tag/media-files),
+and `static/_redirects` sends their old addresses there (visitors download them from GitHub):
 
 - `/f/2020/04/20171215-good-man-concluding-present.pdf`
-- `/f/2020/10/fcem-media-governance-report-bangkok-new-media-agenda.zip`
 - `/f/2022/10/202012-ai-gov-framework-dga.pdf`
+- `/f/2020/10/fcem-media-governance-report-bangkok-new-media-agenda.zip`
 
-Alternatively compress the PDFs below 25 MiB and drop them back into `static/f/…`.
-`tools/fetch_media.py` will re-download them (`.gitignore` entries below stop them being committed by accident).
+For another large file: upload it to that release, add a 301 line to `static/_redirects`, and add it to `.gitignore`
+if `tools/fetch_media.py` downloads it.
