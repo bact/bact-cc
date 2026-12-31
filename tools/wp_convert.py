@@ -180,7 +180,7 @@ def urlpath(u):
     return U.unquote(U.urlparse(u).path)
 
 def thread(cs):
-    nodes = {c["id"]: {"id": c["id"], "author": c["author_name"] or "Anonymous",
+    nodes = {c["id"]: {"id": c["id"], "author": mask_email(c["author_name"] or "Anonymous"),
                        "url": c["author_url"] or "", "date": c["date"] + TZ,
                        "html": mask_email(clean_html(c["content"]["rendered"])), "replies": []} for c in cs}
     roots = []
